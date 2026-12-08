@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TripSplit
 
 > **Plan Together. Travel Together. Settle Smarter.**
@@ -66,3 +67,6 @@ TripSplit/
     ├── services/             # Supabase data & RPC service modules
     └── types/                # Domain & Supabase database TypeScript definitions
 ```
+=======
+# TripSplit
+>>>>>>> c84553129faa27b2bc0d0b560c2291c898151383
