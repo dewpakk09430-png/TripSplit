@@ -1,72 +1,98 @@
-<<<<<<< HEAD
 # TripSplit
 
 > **Plan Together. Travel Together. Settle Smarter.**
 
-TripSplit is a collaborative group travel planning and expense settlement platform built with React, Vite, TypeScript, Tailwind CSS, shadcn/ui, Supabase, Recharts, and Leaflet.
+TripSplit is a collaborative group travel planning and expense-sharing application. The intended product combines multi-stop itineraries, shared trip membership, expense splitting, balances, and settlement planning.
 
-## Tech Stack
+## Technology
 
-- **Frontend:** React 18, Vite, TypeScript (strict), Tailwind CSS v3, shadcn/ui (Radix UI), Lucide React, React Router v6, `@dnd-kit`
-- **Backend & Database:** Supabase (PostgreSQL, Auth, Realtime, Row Level Security)
-- **Data Visualization:** Recharts
-- **Maps:** Leaflet + React Leaflet + OpenStreetMap
-- **Validation & Testing:** Zod, Vitest
+- React 18, TypeScript, Vite
+- Tailwind CSS, Radix UI, Lucide React
+- React Router
+- Supabase (PostgreSQL and Authentication)
+- Leaflet / OpenStreetMap and Recharts
+- Vitest and Zod
 
-## Project Setup
+## Getting started
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### Requirements
 
-2. **Configure environment variables:**
-   ```bash
-   cp .env.example .env
-   ```
-   Populate `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your Supabase project settings. Never commit `.env`.
+- Node.js 20 LTS or newer
+- npm
+- A Supabase project for backend features
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
+### Install
 
-4. **Typecheck & build:**
-   ```bash
-   npm run typecheck
-   npm run build
-   ```
+```bash
+npm install
+```
 
-5. **Run unit tests:**
-   ```bash
-   npm test
-   ```
+### Configure Supabase
 
-## Folder Structure
+Copy the example environment file:
+
+**Windows PowerShell**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+```bash
+cp .env.example .env
+```
+
+Set these values in `.env`:
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+```
+
+Use only the Supabase publishable (or legacy anon) key in browser code. Never put a service-role or secret key in a `VITE_*` variable, commit it, or share it publicly. Local environment files are excluded by `.gitignore`.
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+### Validate
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## Project layout
 
 ```text
 TripSplit/
-├── AGENTS.md                 # Persistent project specification & engineering rules
-├── README.md                 # Project setup and documentation
-├── .env.example              # Environment variable template
-├── supabase/migrations/      # PostgreSQL schema & RLS migrations
-└── src/
-    ├── components/
-    │   ├── layout/           # AppShell, Sidebar, TopNav, MobileBottomNav, EmptyState
-    │   ├── ui/               # Reusable shadcn/ui primitives
-    │   └── ...               # Feature component folders (trips, route, expenses, etc.)
-    ├── context/              # React contexts (Auth, Notifications)
-    ├── hooks/                # Custom React hooks
-    ├── lib/
-    │   ├── finance/          # Pure TypeScript paise expense & settlement engine
-    │   ├── route/            # Pure TypeScript route segment reconciliation
-    │   ├── validators/       # Zod validation schemas
-    │   ├── supabase.ts       # Environment-configured Supabase client
-    │   └── utils.ts          # Utility helpers
-    ├── pages/                # Route pages (Landing, Auth, Dashboard, Trip workspace)
-    ├── services/             # Supabase data & RPC service modules
-    └── types/                # Domain & Supabase database TypeScript definitions
+├── AGENTS.md
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── lib/
+│   ├── pages/
+│   ├── services/
+│   └── types/
+├── supabase/
+│   └── migrations/
+├── .env.example
+└── package.json
 ```
-=======
-# TripSplit
->>>>>>> c84553129faa27b2bc0d0b560c2291c898151383
+
+## Implementation status
+
+This repository is under active development. The current UI includes the landing page and initial dashboard/layout scaffolding. Authentication screens and several trip routes are still placeholders; do not treat them as working features until their flows are implemented and tested.
+
+Database migrations, Row Level Security policies, and backend RPCs must be applied and verified in the Supabase project before production use. A configured frontend client alone does not prove that the database or authorization rules are ready.
+
+## Security notes
+
+- Keep `.env` and `.env.local` out of version control.
+- Never expose Supabase service-role/secret keys in client-side code.
+- Enable and test Row Level Security for every user-owned table.
+- Enforce authorization in PostgreSQL policies and RPCs, not only in React UI checks.
+- Perform currency calculations in integer paise; do not use floating-point arithmetic for money.
