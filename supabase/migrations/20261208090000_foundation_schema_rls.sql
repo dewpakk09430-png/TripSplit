@@ -156,6 +156,12 @@ $$;
 create trigger on_auth_user_created after insert on auth.users
 for each row execute function public.handle_new_user();
 
+-- Backfill profiles for auth accounts that existed before this migration.
+insert into public.profiles(id,full_name,email)
+select id, coalesce(raw_user_meta_data ->> 'full_name',''), coalesce(email,'')
+from auth.users
+on conflict (id) do nothing;
+
 -- SECURITY DEFINER membership predicates avoid recursive RLS policies.
 create or replace function public.is_trip_member(p_trip_id uuid)
 returns boolean language sql stable security definer set search_path = ''
