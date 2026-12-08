@@ -2,61 +2,63 @@
 
 > **Plan Together. Travel Together. Settle Smarter.**
 
-TripSplit is a collaborative group travel planning and expense-sharing application. The intended product combines multi-stop itineraries, shared trip membership, expense splitting, balances, and settlement planning.
+TripSplit is a collaborative group travel planning and expense-sharing application. It is under active development.
 
-## Technology
+## Stack
 
 - React 18, TypeScript, Vite
 - Tailwind CSS, Radix UI, Lucide React
 - React Router
-- Supabase (PostgreSQL and Authentication)
+- Supabase Auth and PostgreSQL
 - Leaflet / OpenStreetMap and Recharts
 - Vitest and Zod
 
-## Getting started
+## Local setup
 
-### Requirements
-
-- Node.js 20 LTS or newer
-- npm
-- A Supabase project for backend features
-
-### Install
+Requirements: Node.js 20+ and npm.
 
 ```bash
 npm install
 ```
 
-### Configure Supabase
-
-Copy the example environment file:
-
-**Windows PowerShell**
-```powershell
-Copy-Item .env.example .env
-```
-
-**macOS / Linux**
-```bash
-cp .env.example .env
-```
-
-Set these values in `.env` (use the browser-safe publishable key; the legacy anon key is also supported):
+Copy `.env.example` to `.env` and set:
 
 ```dotenv
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-Use only the Supabase publishable (or legacy anon) key in browser code. Never put a service-role or secret key in a `VITE_*` variable, commit it, or share it publicly. Local environment files are excluded by `.gitignore`.
+The legacy `VITE_SUPABASE_ANON_KEY` variable is also supported. Use only a Supabase publishable/anon key in browser code. Never put a service-role or secret key in any `VITE_*` variable or commit it. Local environment files are gitignored.
 
-### Run locally
+Start the app:
 
 ```bash
 npm run dev
 ```
 
-### Validate
+## Database setup
+
+The SQL migrations in `supabase/migrations` create the initial schema, profile trigger, row-level security policies, and trip creation/join RPCs.
+
+Review the SQL first, then link the repository to your own Supabase project and apply it:
+
+```bash
+npx supabase login
+npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase db push
+```
+
+Do not run migrations against a project containing important data without a backup and review. In Supabase Authentication settings, allow your local and deployed app callback URLs. For local development, add `http://localhost:5173/**`.
+
+## Current implementation status
+
+- React/Vite application shell and design system are scaffolded.
+- Supabase client supports publishable and legacy anon keys.
+- Email/password signup, login, password recovery, password update, session restoration, and protected app routes are implemented.
+- Initial database schema and RLS policies are provided as SQL migrations; they must still be applied and verified in your Supabase project.
+- Trip creation/join RPCs exist in the database migration. Trip UI, route collaboration, expense workflows, balances, and settlement screens remain under development.
+
+## Validation
 
 ```bash
 npm run typecheck
@@ -64,35 +66,12 @@ npm test
 npm run build
 ```
 
-## Project layout
+Run these locally after installing dependencies. Do not treat an unrun check as passing.
 
-```text
-TripSplit/
-├── AGENTS.md
-├── src/
-│   ├── components/
-│   ├── context/
-│   ├── hooks/
-│   ├── lib/
-│   ├── pages/
-│   ├── services/
-│   └── types/
-├── supabase/
-│   └── migrations/
-├── .env.example
-└── package.json
-```
-
-## Apply the database migration\n\nThe repository includes ordered SQL migrations under `supabase/migrations`. Install/use the Supabase CLI, link this folder to your own project, then review and apply the migrations:\n\n```bash\nnpx supabase login\nnpx supabase link --project-ref YOUR_PROJECT_REF\nnpx supabase db push\n```\n\nDo not run migrations against a project containing important data without reviewing the SQL and taking a backup first. In Supabase Authentication settings, add your local and deployed app URLs to the allowed redirect URLs (for local development: `http://localhost:5173/**`).\n\n## Implementation status
-
-This repository is under active development. The current UI includes the landing page and initial dashboard/layout scaffolding. Authentication screens and several trip routes are still placeholders; do not treat them as working features until their flows are implemented and tested.
-
-Database migrations, Row Level Security policies, and backend RPCs must be applied and verified in the Supabase project before production use. A configured frontend client alone does not prove that the database or authorization rules are ready.
-
-## Security notes
+## Security
 
 - Keep `.env` and `.env.local` out of version control.
-- Never expose Supabase service-role/secret keys in client-side code.
-- Enable and test Row Level Security for every user-owned table.
-- Enforce authorization in PostgreSQL policies and RPCs, not only in React UI checks.
-- Perform currency calculations in integer paise; do not use floating-point arithmetic for money.
+- Never expose Supabase service-role/secret keys in frontend code.
+- RLS is enabled for all user-owned tables in the foundation migration.
+- Authorization must be enforced by PostgreSQL policies/RPCs, not only React UI checks.
+- Store money in integer paise and never use floating-point arithmetic for expense calculations.
