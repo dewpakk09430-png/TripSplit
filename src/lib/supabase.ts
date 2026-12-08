@@ -2,13 +2,13 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/types/database';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined;
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&
     supabaseAnonKey &&
-    !supabaseUrl.includes('your-project-id') &&
-    !supabaseAnonKey.includes('your-supabase-anon-key')
+    !supabaseUrl.includes('your-project') &&
+    !supabaseAnonKey.includes('your-supabase')
 );
 
 /**
@@ -32,7 +32,7 @@ export const supabase: SupabaseClient<Database> | null = isSupabaseConfigured
 export function requireSupabase(): SupabaseClient<Database> {
   if (!supabase) {
     throw new Error(
-      'Supabase is not configured. Copy .env.example to .env and provide VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
+      'Supabase is not configured. Copy .env.example to .env and provide VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (or the legacy VITE_SUPABASE_ANON_KEY).'
     );
   }
   return supabase;
