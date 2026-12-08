@@ -7,8 +7,8 @@ const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&
     supabaseAnonKey &&
-    !supabaseUrl.includes('your-project-id') &&
-    !supabaseAnonKey.includes('your-supabase-anon-key')
+    !supabaseUrl.includes('your-project') &&
+    !supabaseAnonKey.includes('your-supabase')
 );
 
 /**
