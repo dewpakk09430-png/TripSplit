@@ -94,7 +94,7 @@ export function AuthPage({ mode }: AuthPageProps) {
           {!isSupabaseConfigured && (
             <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-accentOrange/30 bg-accentOrange-50 p-3 text-xs text-ink-primary">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accentOrange-600" />
-              <span>Configure <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in <code>.env</code> to enable authentication.</span>
+              <span>Configure <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY (or VITE_SUPABASE_ANON_KEY)</code> in <code>.env</code> to enable authentication.</span>
             </div>
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
